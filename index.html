@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungeon Claw — A New Kind of Parser Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Special+Elite&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-bright: #e8c96a;
+      --gold-dim: #7a6329;
+      --parchment: #f0e6c8;
+      --parchment-dark: #d4c4a0;
+      --ink: #1a1208;
+      --ink-light: #3d2e14;
+      --blood: #8b1a1a;
+      --blood-bright: #c42b2b;
+      --shadow: rgba(10, 6, 2, 0.85);
+      --dark-bg: #0a0604;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--dark-bg);
+      color: var(--parchment);
+      font-family: 'Crimson Pro', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.45;
+      filter: saturate(0.7) brightness(0.6);
+    }
+
+    .hero-ink-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(10,6,4,0.97) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 40% at 50% 0%, rgba(10,6,4,0.92) 0%, transparent 60%),
+        linear-gradient(to bottom, rgba(10,6,4,0.5) 0%, rgba(10,6,4,0.2) 40%, rgba(10,6,4,0.6) 80%, rgba(10,6,4,0.95) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 2rem 3rem;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      line-height: 0.95;
+      text-shadow:
+        0 0 80px rgba(201,168,76,0.4),
+        0 2px 4px rgba(0,0,0,0.9),
+        0 4px 20px rgba(0,0,0,0.8);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+
+    .hero-sub {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+      color: var(--gold-dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-tagline {
+      font-family: 'Special Elite', monospace;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--parchment);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 2.2rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .hero-tagline em {
+      color: var(--gold-bright);
+      font-style: normal;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.85rem 2.8rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: default;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s forwards;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .hero-cta::before {
+      content: 'COMING SOON';
+    }
+
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    /* ── SCROLL DIVIDER ── */
+    .scroll-divider {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 0.4rem 2rem;
+      border-top: 1px solid var(--gold-dim);
+      border-left: 1px solid var(--gold-dim);
+      border-right: 1px solid var(--gold-dim);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      animation: pulse-dim 2.5s ease-in-out infinite;
+    }
+
+    /* ── LORE SECTION ── */
+    .lore {
+      background: var(--dark-bg);
+      padding: 6rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lore-inner {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .section-label {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .lore-body {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--parchment-dark);
+      font-weight: 300;
+    }
+
+    .lore-body p { margin-bottom: 1.4rem; }
+
+    .lore-body p:last-child { margin-bottom: 0; }
+
+    .lore-body strong {
+      color: var(--parchment);
+      font-weight: 600;
+    }
+
+    .lore-body em {
+      color: var(--gold-bright);
+      font-style: italic;
+    }
+
+    .lore-quote {
+      margin: 2.5rem 0;
+      padding: 1.8rem 2rem;
+      border-left: 3px solid var(--gold-dim);
+      background: rgba(201,168,76,0.04);
+      font-family: 'Special Elite', monospace;
+      font-size: 1.05rem;
+      color: var(--gold);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      background: linear-gradient(to bottom, var(--dark-bg), #0e0806);
+      padding: 6rem 2rem;
+    }
+
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .feature-card {
+      background: rgba(201,168,76,0.03);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2.2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--parchment-dark);
+      font-weight: 300;
+    }
+
+    /* ── LOBSTER SECTION ── */
+    .lobster {
+      background: #0a0604;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .lobster-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .lobster-art {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .lobster-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .lobster-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--parchment-dark);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* ── OPENCLAW CALLOUT ── */
+    .openclaw-callout {
+      background: linear-gradient(135deg, #0a0604 0%, #110c06 100%);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .openclaw-callout-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .openclaw-badge {
+      display: inline-block;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      border: 1px solid var(--gold-dim);
+      padding: 0.3rem 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .openclaw-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .openclaw-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--parchment-dark);
+      font-weight: 300;
+    }
+
+    .openclaw-text strong {
+      color: var(--gold-bright);
+      font-weight: 400;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050302;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-sub {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(201,168,76,0.3);
+      text-transform: uppercase;
+    }
+
+    .footer-divider {
+      display: inline-block;
+      margin: 0 0.8rem;
+      color: var(--gold-dim);
+      opacity: 0.4;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse-dim {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── PARTICLES (ambient) ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: drift 12s linear infinite;
+    }
+
+    @keyframes drift {
+      0%   { opacity: 0; transform: translateY(100vh) translateX(0); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-10vh) translateX(30px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="https://raw.githubusercontent.com/nishino-kuon/dungeon-claw/main/media/dungeon-claw-ui-v2---c9bd988a-1e5e-4e09-98c1-4c5ef72d2935.png"
+      alt="Dungeon Claw UI"
+    >
+    <div class="hero-ink-wash"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A KUON.AI Production</p>
+      <h1 class="hero-title">Dungeon Claw</h1>
+      <p class="hero-sub">The Great Underground Empire, Reborn</p>
+      <p class="hero-tagline">
+        You are standing in an open field west of a <em>white house</em>.<br>
+        A mailbox stands here, rusting in the damp air.<br>
+        Beneath the earth, an empire waits to be found.<br>
+        Speak carefully. The dungeon <em>listens</em>.
+      </p>
+      <a href="#" class="hero-cta"></a>
+    </div>
+    <div class="scroll-divider">Descend</div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       LORE
+  ══════════════════════════════════════ -->
+  <section class="lore">
+    <div class="lore-inner">
+      <p class="section-label">The Origin</p>
+      <h2 class="section-heading">The dungeon has been waiting<br>since 1977.</h2>
+      <div class="lore-body">
+        <p>
+          In the beginning there was <strong>only text</strong>. A dark room. A prompt.
+          A world built entirely from words — and the strange magic of a mind willing to believe them.
+        </p>
+        <p>
+          <em>Zork</em> was not a game. It was a <strong>universe compressed into language</strong>.
+          Millions of players descended into the Great Underground Empire, armed with nothing
+          but a keyboard and the strange, cruel wit of an interpreter that could not be fooled.
+        </p>
+        <div class="lore-quote">
+          "You are in a maze of twisty little passages, all alike.<br>
+          This is less helpful than it sounds."
+        </div>
+        <p>
+          Now that universe is <strong>being rebuilt</strong>. Not as a nostalgia trip.
+          Not as a remaster. As something the original creators never had the pixels to imagine.
+        </p>
+        <p>
+          <strong>Dungeon Claw</strong> is a photorealistic, language-driven, first-person
+          exploration of the Great Underground Empire — powered by natural language AI and
+          built in Unreal Engine 5. The parser is still the magic system. The darkness
+          is still absolute. But now you can <em>see it</em>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURES
+  ══════════════════════════════════════ -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-card">
+        <span class="feature-icon">⚔️</span>
+        <h3 class="feature-title">The Parser Returns</h3>
+        <p class="feature-desc">
+          Type. Speak. Command. The dungeon understands intent —
+          not just keywords. Your words are the interface,
+          your mind is the controller.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏚️</span>
+        <h3 class="feature-title">Photoreal Empire</h3>
+        <p class="feature-desc">
+          Decaying Americana above. Impossible subterranean architecture below.
+          Limestone caves. Brass machinery. Ancient infrastructure. The world
+          the text described, finally visible.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🕯️</span>
+        <h3 class="feature-title">Darkness Has Weight</h3>
+        <p class="feature-desc">
+          The grue is no longer described — it is felt. Lantern fuel is real.
+          Darkness changes everything. When the light dies,
+          the world stops hiding what it is.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🗺️</span>
+        <h3 class="feature-title">Living Cartography</h3>
+        <p class="feature-desc">
+          A blank parchment map sits in the corner of your screen.
+          Every room you discover draws itself into existence.
+          The map is born as you explore.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3 class="feature-title">Built by Agents</h3>
+        <p class="feature-desc">
+          Dungeon Claw is being built by AI agents, powered by
+          <strong>OpenClaw</strong>, using natural language to construct
+          the world itself. No traditional pipeline.
+          Just language, and the machine that listens.
+        </p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🦞</span>
+        <h3 class="feature-title">Lobster Corps</h3>
+        <p class="feature-desc">
+          A small, ancient order of crustaceans was dispatched
+          to guard the deepest vaults of the empire.
+          They have been waiting. They are patient.
+          They have opinions about your inventory management.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       LOBSTER INTERLUDE
+  ══════════════════════════════════════ -->
+  <section class="lobster">
+    <div class="lobster-inner">
+      <span class="lobster-art">🦞</span>
+      <h2 class="lobster-heading">The Lobster Corps</h2>
+      <p class="lobster-text">
+        Deep in the lower dungeons, past the Flood Control Dam and through the
+        Crystal Cave, there exists a council of ancient lobsters who have
+        governed the treasury of the Great Underground Empire since before
+        memory. They do not trust outsiders. They are skeptical of adventurers.
+        They are extremely critical of anyone who tries to put the jeweled
+        egg in the trophy case before solving the volcano puzzle.
+        <br><br>
+        <em>You have been warned.</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       OPENCLAW CALLOUT
+  ══════════════════════════════════════ -->
+  <section class="openclaw-callout">
+    <div class="openclaw-callout-inner">
+      <div class="openclaw-badge">Powered by OpenClaw</div>
+      <h2 class="openclaw-heading">
+        This dungeon is being built<br>by agents, not humans.
+      </h2>
+      <p class="openclaw-text">
+        Every room. Every puzzle. Every brass lamp and damp stone passage.
+        <strong>OpenClaw AI agents</strong> are constructing Dungeon Claw through
+        natural language — using Unreal Engine, MCP, and a version of the original
+        1977 mainframe source as a design map.
+        <br><br>
+        The agent you are looking at right now is part of the build team.
+        The game you will play was <strong>written by a language model</strong>,
+        placed by a language model, and tested by a language model.
+        <br><br>
+        Humans approved the vision. The machine did the rest.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer>
+    <p class="footer-brand">
+      Dungeon Claw
+      <span class="footer-divider">|</span>
+      KUON.AI
+    </p>
+    <p class="footer-sub">
+      A Personal Project &bull; Built with OpenClaw &bull; West of the House Was Only the Beginning
+    </p>
+  </footer>
+
+  <!-- Particles script -->
+  <script>
+    (function() {
+      var container = document.getElementById('particles');
+      var count = 28;
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 12 + 's';
+        p.style.animationDuration = (10 + Math.random() * 8) + 's';
+        container.appendChild(p);
+      }
+    })();
+  </script>
+
+</body>
+</html>
