@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Dungeon Claw</title>
-<meta name="claude:search" content="Coming-soon page for Dungeon Claw, an underground adventure game, in development, that you will run on your own computer with your own AI agent playing the other characters. A lantern follows the pointer across a dark stone vault with a jeweled lobster idol; below it are pages quoted from a 1977 mainframe game printed on green-striped computer paper, a short timeline from 1977 to 2027, cream paper sections, five painted rooms and a short playable court case where the visitor picks who lied. Also called a teaser page or launch page.">
+<meta name="claude:search" content="Coming-soon page for Dungeon Claw, an underground adventure game you will run on your own computer with your own AI agent playing the other characters. A lantern follows the pointer across a dark vault with a jeweled lobster idol, and a prompt takes typed commands. Visitors can make a small real promise that lights a hall of lamps, solve a short court case, and read a printout of everything they did. Also called a teaser page, launch page or text adventure demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A new gaming experience, on an idea that never died. It is really you in the dungeon, and your own AI agent plays everyone you meet. Coming soon from KUON.ai.">
 <meta name="theme-color" content="#04100f">
-<link rel="canonical" href="https://dungeon-claw.com/">
+<link rel="canonical" href="https://www.dungeon-claw.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dungeon-claw.com/">
+<meta property="og:url" content="https://www.dungeon-claw.com/">
 <meta property="og:title" content="Dungeon Claw. A new gaming experience, on an idea that never died.">
 <meta property="og:description" content="You can lie to anyone down here. You can’t lie to the record. Coming soon from KUON.ai.">
-<meta property="og:image" content="https://dungeon-claw.com/assets/share.jpg">
+<meta property="og:image" content="https://www.dungeon-claw.com/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/vault.webp">
@@ -30,6 +30,7 @@
   --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --body:Georgia,"Times New Roman",serif;
   --ui:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --gut:max(20px,4vw);
 }
 *{box-sizing:border-box;min-width:0}
@@ -67,8 +68,20 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .say .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px 60px}
 .say p{text-shadow:0 1px 14px #020a09,0 0 3px #020a09}
 .say .big{font:600 clamp(30px,3.5vw,50px)/1.02 var(--head);max-width:11em;text-wrap:balance}
-.say .how{max-width:21em;text-wrap:balance;font-size:17px;line-height:1.55;color:#d8d3c4}
-.say .how b{display:block;font:600 15px/1.4 var(--ui);color:var(--bone);margin-bottom:4px}
+.vault>img,.vault h1{transition:filter 1.2s}
+.vault.dark:not(.lit)>img{filter:brightness(.16)}
+.vault.dark:not(.lit) h1{filter:brightness(.2)}
+.say .soon{margin-bottom:12px;font:600 15px/1.4 var(--ui);color:var(--flame)}
+/* the prompt */
+.talk{width:min(430px,100%);pointer-events:auto}
+.talk label{display:block;min-height:3.1em;display:flex;align-items:end;font-size:18px;line-height:1.5;color:#e6e0d0;text-shadow:0 1px 14px #020a09,0 0 3px #020a09;text-wrap:pretty}
+.cmd{display:flex;align-items:center;gap:10px;margin-top:12px;padding-left:14px;background:rgba(3,12,11,.66);border:1px solid rgba(236,228,210,.34);font:16px/1 var(--mono)}
+.cmd:focus-within{border-color:var(--flame);outline:1px solid var(--flame)}
+.cmd span{color:var(--flame);font-weight:700}
+.cmd input{flex:1;height:50px;padding:0;border:0;outline:0;background:none;color:var(--bone);font:inherit;caret-color:var(--flame)}
+.cmd input::placeholder{color:#93a49d;opacity:1}
+.cmd button{align-self:stretch;min-width:64px;padding:0 16px;border:0;border-left:1px solid rgba(236,228,210,.24);background:none;color:var(--bone);font:600 15px/1 var(--ui);cursor:pointer}
+.cmd button:hover{background:var(--bone);color:var(--ink)}
 
 .say .back{display:inline-block;margin-top:8px;padding:9px 0;font:400 17px/1.5 var(--body);color:var(--bone);text-underline-offset:5px;text-decoration-color:var(--flame);pointer-events:auto}
 .say .back:hover{color:var(--flame)}
@@ -83,7 +96,7 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .story .txt>p:not(.tag){max-width:33em}
 /* fan-fold printer paper: tint bars, sprocket holes, a perforated fold */
 .print{--w:34px;transform:rotate(1.3deg);filter:drop-shadow(0 26px 34px rgba(0,0,0,.6))}
-.print>div{position:relative;padding:26px calc(var(--w) + 24px);color:#23282a;font:15px/26px ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+.print>div{position:relative;padding:26px calc(var(--w) + 24px);color:#23282a;font:15px/26px var(--mono);
   background:repeating-linear-gradient(#f0eee0 0 52px,#d9e5d2 52px 104px);
   --holes:radial-gradient(circle at 50% 50%,transparent 5px,#000 5.8px) 0 0/var(--w) 26px repeat-y,radial-gradient(circle at 50% 50%,transparent 5px,#000 5.8px) 100% 0/var(--w) 26px repeat-y,linear-gradient(#000 0 0) 50% 0/calc(100% - 2*var(--w) + 1px) 100% no-repeat;-webkit-mask:var(--holes);mask:var(--holes)}
 .print>div+div{border-top:2px dashed rgba(35,40,42,.42)}
@@ -121,10 +134,60 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .laws h3~p{font-size:17px;color:#34312b}
 .laws p+p{margin-top:10px}
 
+.lede .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.lede .go .btn{margin:0}
+.btn.line{background:none;color:var(--seal)}
+.btn.line:hover{background:var(--seal);color:#fff}
+
+/* ---------- The promise ---------- */
+.hall{position:relative;z-index:1;display:flex;align-items:center;min-height:max(100svh,820px);margin-top:-92px;padding-block:180px 96px;overflow:hidden;background:#020807;isolation:isolate}
+.hall>img,.hall>canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transition:filter 1.6s}
+.hall>canvas{opacity:0}
+.hall.drawn>canvas{opacity:1}
+.hall:not(.drawn).lit>img{filter:brightness(1.7) sepia(.35)}
+.hall:not(.drawn).gone>img{filter:brightness(.18)}
+.hall::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,8,7,.9),rgba(2,8,7,.74) 34%,transparent 62%),linear-gradient(transparent 76%,#020807)}
+.vow{max-width:600px}
+.vow .tag{color:var(--flame)}
+.vow h2{margin:18px 0 20px;font-size:clamp(44px,5.4vw,80px)}
+.vow>p:not(.tag){max-width:33em;color:#d9d3c4}
+.mira{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;margin:30px 0 24px}
+.mira img{width:112px;height:112px;object-fit:cover;object-position:62% 24%;border:1px solid rgba(255,182,92,.55)}
+.mira blockquote{max-width:19em;font-size:clamp(20px,1.7vw,24px);line-height:1.4;color:var(--bone);text-wrap:pretty}
+.mira cite{display:block;margin-top:6px;font:600 15px/1.4 var(--ui);color:var(--mist)}
+.vow form{display:grid;gap:16px}
+.will{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--flame);font:600 clamp(26px,2.6vw,36px)/1.2 var(--head)}
+.will input{flex:1;height:54px;padding:0;border:0;border-radius:0;outline-offset:6px;background:none;color:var(--bone);font:inherit;caret-color:var(--flame)}
+.will input::placeholder{color:#8fa099;opacity:1}
+.when{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+.when legend{float:left;margin:12px 6px 0 0;padding:0;font:600 15px/1.4 var(--ui);color:var(--mist)}
+.when label{position:relative}
+.when input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.when span{display:block;padding:12px 16px;border:1px solid rgba(236,228,210,.36);background:rgba(3,12,11,.5);font:600 15px/1.3 var(--ui)}
+.when input:checked+span{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+.when input:focus-visible+span{outline:3px solid var(--flame);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts .btn:not(:first-child){background:rgba(3,12,11,.5);border-color:rgba(236,228,210,.5)}
+.acts .btn:not(:first-child):hover{background:var(--bone);color:var(--ink)}
+.vow small{display:block;margin-top:16px;font:400 14px/1.55 var(--ui);color:var(--mist)}
+.slip{position:relative;margin-bottom:22px;padding:24px 118px 22px 26px;color:var(--ink);background:var(--paper) url(assets/washi.webp) 0 0/980px auto;box-shadow:0 22px 40px rgba(0,0,0,.5);transform:rotate(-.7deg)}
+.slip b{display:block;font:italic 400 clamp(22px,2vw,28px)/1.3 var(--body);overflow-wrap:anywhere}
+.slip span{display:block;margin-top:10px;font:400 14px/1.5 var(--ui);color:var(--soft)}
+.slip i{position:absolute;right:20px;top:50%;padding:7px 10px 6px;border:3px solid var(--seal);color:var(--seal);font:700 21px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;transform:translateY(-50%) rotate(-9deg);animation:stamp .35s .5s cubic-bezier(.2,1.6,.4,1) both}
+.slip.broken b{text-decoration:line-through;text-decoration-color:var(--seal)}
+.sworn .vow>p:not(.tag){display:none}
+@media (max-height:840px){.hall{min-height:100svh;padding-block:130px 48px}.sworn .vow .tag,.sworn .vow h2{display:none}.vow h2{font-size:clamp(40px,4.4vw,56px)}.vow .mira{margin:18px 0}}
+.vow .grue{margin-bottom:20px;font:600 clamp(26px,2.6vw,38px)/1.12 var(--head);color:var(--flame);max-width:17em;text-wrap:balance}
+
 /* ---------- 3. The descent ---------- */
-.down{position:relative;margin-top:-90px}
+.down{position:relative}
 .room{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#020807}
 .room img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%}
+.room .face{position:absolute;right:clamp(-40px,3vw,90px);bottom:0;width:min(96svh,58vw);height:auto;aspect-ratio:1;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(ellipse 47% 58% at 50% 46%,#000 42%,transparent 98%)}
+.room .vesper{--m:radial-gradient(ellipse 40% 60% at 52% 50%,#000 46%,transparent 96%);filter:brightness(.74) saturate(.8)}
+.room .ori{opacity:.86;filter:grayscale(1) sepia(1) hue-rotate(108deg) saturate(1.4) brightness(.8) contrast(1.25);--m:radial-gradient(ellipse 40% 52% at 49% 48%,#000 40%,transparent 97%)}
+.room .nyx{mix-blend-mode:screen;filter:contrast(1.12)}
+.room .selene{filter:brightness(.92)}
 .room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(2,8,7,.93) 92%)}
 .room>div{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(48px,9svh,92px)}
 .room h2{font-size:clamp(64px,11vw,168px);line-height:.84;color:var(--bone)}
@@ -132,7 +195,7 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .room blockquote{max-width:27em;margin-top:18px;font-size:clamp(19px,1.7vw,24px);line-height:1.45;color:#e2dccc;text-wrap:pretty}
 @supports(animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .room img{animation:near linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .room img:not(.face){animation:near linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     @keyframes near{from{transform:scale(1.22)}to{transform:scale(1)}}
   }
 }
@@ -177,6 +240,22 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .sheet .btn{margin-top:18px}
 .sheet small{display:block;margin-top:16px;font:400 14px/1.5 var(--ui);color:var(--soft)}
 
+/* ---------- Your copy ---------- */
+.copy{position:relative;z-index:2;padding-block:clamp(40px,6vw,90px) clamp(90px,10vw,150px);background:#030c0b}
+.copy .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:start}
+.copy .txt{position:sticky;top:40px}
+.copy h2{margin-bottom:22px}
+.copy .txt p{max-width:31em;color:#d3cebf}
+.copy .txt p+p{margin-top:14px}
+.copy .print{transform:rotate(-.8deg)}
+.copy .print li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.copy .print li.day{display:block;margin-top:26px;font-weight:700}
+.copy .print li.day:first-child{margin-top:0}
+.copy .print .last{margin-top:26px;font-weight:700}
+.copy .acts{margin-top:26px}
+.copy .acts .btn{background:none;border-color:rgba(236,228,210,.5);color:var(--bone)}
+.copy .acts .btn:hover{background:var(--bone);color:var(--ink)}
+
 /* ---------- 5. The way in ---------- */
 .way{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:#030c0b}
 .way>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
@@ -197,8 +276,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   h1 span{display:table;margin-inline:auto}
   .say .wrap{flex-direction:column;align-items:start;gap:12px}
   .say{padding-bottom:30px}
-  .say .how{font-size:16px}
-  .lede,.laws,.court .wrap,.story{grid-template-columns:minmax(0,1fr)}
+  .say .soon{margin-bottom:6px}
+  .talk label{min-height:3em;font-size:17px}
+  .say .back{display:none}
+  .lede,.laws,.court .wrap,.story,.copy .wrap{grid-template-columns:minmax(0,1fr)}
+  .copy .txt{position:static}
+  .hall{align-items:end;padding-block:52svh 72px}
+  .hall>img,.hall>canvas{height:74svh;object-position:78% 50%}
+  .room .face{right:50%;bottom:auto;top:7svh;width:min(118vw,64svh);translate:50% 0}
+  .hall.sworn{padding-top:50svh}
+  .sworn .vow .tag,.sworn .vow h2{display:none}
+  .sworn .mira{margin-top:0}
+  .hall::before{background:linear-gradient(transparent 24svh,rgba(2,8,7,.82) 50svh,#020807 74svh)}
   .years ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bench{position:static}
   .bench img{max-width:440px;margin-inline:auto}
@@ -211,6 +300,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   .words .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
   .words h3 span{display:block;margin:2px 0 0}
   .words li::after{top:auto;bottom:18px;right:4px}
+  .mira{grid-template-columns:84px minmax(0,1fr);gap:16px}
+  .mira img{width:84px;height:84px}
+  .slip{padding:20px 20px 64px}
+  .slip i{top:auto;bottom:14px;transform:rotate(-5deg)}
+  .copy .print li{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
   .sheet{padding:22px 18px 24px}
   .sheet li{grid-template-columns:minmax(0,1fr);gap:0}
 }
@@ -228,8 +322,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </header>
   <h1><span>Dungeon</span> <span>Claw</span></h1>
   <div class="say"><div class="wrap">
-    <div><p class="big" id="tagline">A new gaming experience, on an idea that never died.</p><a class="back" href="#then">It goes back to 1977 <span aria-hidden="true">↓</span></a></div>
-    <p class="how"><b>Coming soon</b><span id="hello">You have the lantern. Look around.</span></p>
+    <div><p class="soon">Coming soon</p><p class="big" id="tagline">A new gaming experience, on an idea that never died.</p><a class="back" id="back" href="#then">It goes back to 1977 <span aria-hidden="true">↓</span></a></div>
+    <form class="talk" id="talk" autocomplete="off"><label for="line"><span id="hello" aria-live="polite">You have the lantern. Something in the dark asks who you are.</span></label>
+      <div class="cmd"><span aria-hidden="true">&gt;</span><input id="line" type="text" maxlength="60" placeholder="your name" autocapitalize="none" spellcheck="false" enterkeyhint="send"><button>Say it</button></div></form>
   </div></div>
 </section>
 
@@ -275,8 +370,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     <div>
       <p>Everyone downloads the same dungeon. No two people will play the same game, because you go down as yourself, and your own AI agent, the one that already knows you, plays everyone you meet.</p>
       <p>The characters have homes, jobs and grudges, and they will say almost anything. But talk changes nothing on its own. The game decides what happened and writes it down. When it’s finished, it will be able to prove who lied.</p>
-      <a class="btn" href="#court">Try a case <span aria-hidden="true">↓</span></a>
-      <small>In development at KUON.ai. The case takes about a minute.</small>
+      <p class="go"><a class="btn" href="#promise">Make a promise <span aria-hidden="true">↓</span></a><a class="btn line" href="#court">Try a case <span aria-hidden="true">↓</span></a></p>
+      <small>In development at KUON.ai. You can play a little of each right here.</small>
     </div>
   </div>
   <ol class="laws">
@@ -286,16 +381,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </ol>
 </div></section>
 
+<section class="hall" id="promise">
+  <img src="assets/hall.webp" alt="A long stone hall with a wet floor. One small flame burns at the far end." loading="lazy">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap" style="width:100%"><div class="vow">
+    <p class="tag">You play as yourself</p>
+    <h2>So your word is really yours.</h2>
+    <p>Mira keeps the house above the dungeon. In the game she will ask you for a promise, and it can be a real one: something small you’ve been putting off. She’ll ask you now, if you like.</p>
+    <div class="mira"><img src="assets/mira.webp" width="720" height="720" loading="lazy" alt="Mira, hooded, holding a rolled paper beside a window at dusk."><div><blockquote id="mira" aria-live="polite">“Something small. Small gets done.”</blockquote><cite>Mira, keeper of the house</cite></div></div>
+    <div id="vow">
+      <form id="give" autocomplete="off">
+        <label class="will">I will <input id="will" type="text" maxlength="60" placeholder="call my brother" enterkeyhint="done" required></label>
+        <fieldset class="when"><legend>By</legend>
+          <label><input type="radio" name="by" value="1"><span>Tomorrow</span></label>
+          <label><input type="radio" name="by" value="0" checked><span>Sunday</span></label>
+          <label><input type="radio" name="by" value="7"><span>A week today</span></label></fieldset>
+        <div class="acts"><button class="btn">Give my word</button></div>
+      </form>
+    </div>
+    <small>It stays in this browser. We never see it, and nobody checks up on you.</small>
+  </div></div>
+</section>
+
 <section class="down" aria-label="Five who stayed">
   <article class="room" style="--at:48%"><img src="assets/bridge.webp" alt="A troll with an axe stands on a rock beneath a carved stone bridge, beside a small fire." loading="lazy">
     <div><div class="wrap"><p class="who">Keeps the bridge</p><h2>Grindle</h2><blockquote>“Grindle heard you,” the troll rumbles. “Grindle is choosing words. It takes longer with good ones.”</blockquote></div></div></article>
-  <article class="room"><img src="assets/gallery.webp" alt="A ruined gallery of tarnished frames around one large gold frame." loading="lazy">
+  <article class="room"><img src="assets/gallery.webp" alt="A ruined gallery of tarnished frames around one large gold frame." loading="lazy"><img class="face vesper" src="assets/vesper.webp" width="860" height="860" alt="Vesper, a silver-haired elf in violet robes, looking pleased with himself." loading="lazy">
     <div><div class="wrap"><p class="who">Admires the gallery</p><h2>Vesper</h2><blockquote>“A moment,” Vesper murmurs, examining his nails, which are immaculate, like all his alibis.</blockquote></div></div></article>
-  <article class="room" style="--at:18%"><img src="assets/dam.webp" alt="A vast underground dam, with a corroded brass control panel and one seized bolt." loading="lazy">
+  <article class="room" style="--at:18%"><img src="assets/dam.webp" alt="A vast underground dam, with a corroded brass control panel and one seized bolt." loading="lazy"><img class="face ori" src="assets/ori.webp" width="860" height="860" alt="Ori, a pale green ghost of a boy in a hood, looking back over his shoulder." loading="lazy">
     <div><div class="wrap"><p class="who">Died at the dam. Still on shift.</p><h2>Ori</h2><blockquote>“Shift’s not over till the bolt turns. Been not-over for a few centuries now.”</blockquote></div></div></article>
-  <article class="room"><img src="assets/maze.webp" alt="Three identical stone passages leading into the dark." loading="lazy">
+  <article class="room"><img src="assets/maze.webp" alt="Three identical stone passages leading into the dark." loading="lazy"><img class="face nyx" src="assets/nyx.webp" width="860" height="860" alt="Nyx, veiled in black, looking up from under her brow." loading="lazy">
     <div><div class="wrap"><p class="who">Might be the maze</p><h2>Nyx</h2><blockquote>“The Empire built confusion on purpose; it was the only wall that never fell.”</blockquote></div></div></article>
-  <article class="room" style="--at:44%"><img src="assets/altar.webp" alt="A stone altar thick with candle wax, holding a closed black book." loading="lazy">
+  <article class="room" style="--at:44%"><img src="assets/altar.webp" alt="A stone altar thick with candle wax, holding a closed black book." loading="lazy"><img class="face selene" src="assets/selene.webp" width="860" height="860" alt="Selene, silver-haired, in a dark embroidered cloak." loading="lazy">
     <div><div class="wrap"><p class="who">Listens at the altar</p><h2>Selene</h2><blockquote>“Truth is fetching itself. It walks; it does not run.”</blockquote></div></div></article>
 </section>
 
@@ -318,6 +435,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </div>
 </div></section>
 
+<section class="copy" id="copy"><div class="wrap">
+  <div class="txt">
+    <h2>What the dungeon saw</h2>
+    <p>This is your copy. It lists what you did on this page, in order, and it’s the only one there is.</p>
+    <p>The game will keep one too. You can burn yours whenever you like. You can’t edit it.</p>
+    <div class="acts"><button class="btn" type="button" id="burn">Burn this copy</button></div>
+  </div>
+  <div class="print"><div><h3>THE DUNGEON REPORT</h3><p class="dt"><span id="today"></span><span>Edition of one</span></p><ol id="log"></ol><p class="last" id="tally"></p></div></div>
+</div></section>
+
 <section class="way">
   <img src="assets/way-in.webp" alt="An iron grate in the forest floor, blue light falling through the trees." loading="lazy">
   <div class="wrap end">
@@ -327,7 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <a class="btn" href="https://kuon.ai/projects.html">More from KUON.ai</a>
     </div>
   </div>
-  <footer><div class="wrap"><span>Dungeon Claw is a KUON.ai project. © 2026 KUON.ai</span><span>This page remembers you, but only in your own browser.</span></div></footer>
+  <footer><div class="wrap"><span>Dungeon Claw is a KUON.ai project. © 2026 KUON.ai</span><span>What you type here stays in your own browser.</span></div></footer>
 </section>
 </main>
 
@@ -337,25 +464,78 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 {
 const $=(s,r=document)=>r.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* What this page remembers: visits, and the first person you accused. This browser only. */
+/* What this page remembers: your name, a promise, the first person you accused, and your copy of the record. This browser only. */
 const KEY='dungeon-claw';
 let past={}, sameVisit=false;
-try{past=JSON.parse(localStorage.getItem(KEY))||{};sameVisit=!!sessionStorage.getItem(KEY);sessionStorage.setItem(KEY,'1')}catch{}
+try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&typeof p==='object'&&!Array.isArray(p))past=p;sameVisit=!!sessionStorage.getItem(KEY);sessionStorage.setItem(KEY,'1')}catch{}
 const keep=o=>{Object.assign(past,o);try{localStorage.setItem(KEY,JSON.stringify(past))}catch{}};
-if(past.visits){
-  $('#tagline').innerHTML='You came back.<br>The Empire remembers.';
-  $('#hello').textContent=past.first==='Vesper'?'So does Vesper. You caught him, and he has not forgiven you.'
-    :past.first?`So does ${past.first}. Last time, you called ${past.first} a liar.`
-    :'You left without a word. The altar’s chalice is still missing.';
+const el=(tag,o={},...kids)=>{const n=document.createElement(tag);for(const k in o)k in n?n[k]=o[k]:n.setAttribute(k,o[k]);n.append(...kids);return n};
+const me=()=>past.name||'A stranger';
+const bare=s=>String(s).trim().replace(/\s+/g,' ').replace(/[.!,;:]+$/,'');
+
+/* Your copy: every line is something you did. {n} is filled in with your name when it is read. */
+const copyLog=$('#log'), clock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase(), day=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const log=()=>Array.isArray(past.log)?past.log.filter(r=>r&&Number.isFinite(r.t)&&typeof r.x==='string'):[];
+const show=()=>{
+  const rows=log(); let was='';
+  copyLog.replaceChildren(...rows.flatMap(r=>{const d=new Date(r.t), k=day(d), out=[];
+    if(k!==was)out.push(el('li',{className:'day'},was=k));
+    out.push(el('li',{},el('span',{},clock(d)),el('span',{},r.x.replaceAll('{n}',me()))));return out}));
+  $('#today').textContent=new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'2-digit'});
+  $('#tally').textContent=rows.length===1?'One line so far. The rest is up to you.':`${rows.length} lines so far. The rest is up to you.`;
+};
+const note=x=>{const rows=log(); if(rows.at(-1)?.x===x)return; keep({log:[...rows,{t:Date.now(),x}].slice(-40)}); show()};
+if(!sameVisit||!log().length) note(past.visits?'{n} came back.':'{n} came down the stairs with a lantern.');
+show();
+$('#burn').onclick=e=>{
+  const b=e.currentTarget;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Burn it all, promise included?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Burn this copy'},6000);return}
+  try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch{}
+  scrollTo(0,0);location.reload();
+};
+
+/* Days are local days. A promise is due by the end of one, and Mira asks the morning after. */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const local=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const named=d=>d.toLocaleDateString('en-US',{weekday:'long'});
+const sworn=()=>{const v=past.promise;return v&&typeof v.x==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.by)?v:null};
+const due=v=>iso(new Date())>v.by;
+
+{ /* what you find when you come back */
+  const v=sworn(), tag=$('#tagline'), hi=$('#hello'), back=$('#back'), to=(s,h)=>{back.firstChild.data=s+' ';back.href=h};
+  const again=past.name?`${past.name}. `:'';
+  if(v?.state==='broken'){tag.textContent='Something is in here with you. It’s yours.';hi.textContent=`${again}You said you would ${v.x}.`;to('Make it right','#promise')}
+  else if(v?.state==='sworn'&&due(v)){tag.textContent='Mira has a question for you.';hi.textContent=`${again}You said you would ${v.x}. It’s time.`;to('Go and answer her','#promise')}
+  else if(past.visits){
+    tag.innerHTML='You came back.<br>The Empire remembers.';
+    hi.textContent=again+(v?.state==='sworn'?`You said you would ${v.x}, by ${named(local(v.by))}. The lamps are still up.`
+      :v?.state==='kept'?'You kept your word. The lamps are still up.'
+      :past.first==='Vesper'?'Vesper remembers too. You caught him, and he has not forgiven you.'
+      :past.first?`${past.first} remembers too. You called ${past.first} a liar.`
+      :'The altar’s chalice is still missing.');
+  }
+  if(past.name)$('#line').placeholder='look around';
 }
 if(!sameVisit||!past.visits) keep({visits:(past.visits||0)+1});
 
 /* Sound: one recorded cave, off until asked for. */
-const drip=$('#drip'),snd=$('#sound'); let fade;
+const drip=$('#drip'),snd=$('#sound'); let fade, ac, hiss;
+const air=()=>{try{ac??=new AudioContext;ac.resume();if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}catch{}};
+/* a lamp catching, a lamp dying, and something breathing: filtered noise, only when sound is on */
+const hear=(kind,at=0)=>{
+  if(!ac||snd.getAttribute('aria-pressed')!=='true')return;
+  const [f0,f1,peak,up,down,q]={light:[500,1900,.16,.03,.5,.8],out:[1500,240,.13,.02,.4,.9],breath:[70,130,.9,1.1,2.2,2.5]}[kind], t=ac.currentTime+at;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=hiss;s.loop=true;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+up+down);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+up);g.gain.exponentialRampToValueAtTime(.0001,t+up+down);
+  s.connect(f).connect(g).connect(ac.destination);s.start(t);s.stop(t+up+down+.1);
+};
 snd.onclick=()=>{
   const on=snd.getAttribute('aria-pressed')!=='true';
   const set=v=>{snd.setAttribute('aria-pressed',v);$('span',snd).textContent=v?'Sound on':'Sound off'};
   clearInterval(fade); set(on);
+  on?air():0;
   if(!on) return drip.pause();
   drip.volume=0;
   drip.play().then(()=>{fade=setInterval(()=>{drip.volume=Math.min(1,drip.volume+.04);if(drip.volume>=1)clearInterval(fade)},60)},()=>set(false));
@@ -388,6 +568,7 @@ words.onclick=e=>{
   const b=e.target.closest('button'); if(!b)return;
   const li=b.closest('li'), who=li.dataset.who;
   if(!past.first) keep({first:who});
+  note(who==='Vesper'?'{n} accused Vesper, who was lying.':`{n} accused ${who}, who was telling the truth.`);
   if(who==='Vesper'){
     words.querySelectorAll('li').forEach(l=>l.className=l===li?'false':'true');
     light(lit+1);
@@ -407,19 +588,133 @@ words.onclick=e=>{
   setTimeout(()=>body.scrollIntoView({block:'nearest'}),calm?0:700);
 };
 
+/* The vault listens. A first answer is a name; after that it is a very small adventure game. */
+const room={dark:false,grue:sworn()?.state==='broken'?1:0}, hello=$('#hello'), line=$('#line');
+const douse=on=>{room.dark=on;$('.vault').classList.toggle('dark',on);hear(on?'out':'light');if(on)hear('breath',1.2);wake()};
+let wake=()=>{};
+const go=(id,say)=>{setTimeout(()=>$(id).scrollIntoView({behavior:calm?'auto':'smooth'}),calm?0:900);return say};
+const MOVES=[
+  [/^(put out|blow out|turn off|switch off|kill|douse|snuff|extinguish|drop|cover)( out)?( the| my)? (lantern|lamp|light|flame|it)( out| off)?$|^(lantern|lamp|lights?) (out|off)$/,()=>{
+    if(room.dark)return'It’s already out. You’ll notice you can’t see your hands.';
+    note('{n} put out the lantern, on purpose.');douse(true);line.placeholder='light the lantern';return'It’s very dark. Something has been waiting for exactly that. You could light the lantern.'}],
+  [/^(light|relight|turn on|switch on|raise)( up)?( the| my)? ?(lantern|lamp|light|it)?( on| again)?$|^(lantern|lamp|lights?) on$/,()=>{
+    if(!room.dark)return'It’s lit. Hold it somewhere useful.';
+    note('{n} lit the lantern again, quickly.');douse(false);line.placeholder='look around';return room.grue?'The flame takes. The eyes back off, but they don’t leave.':'The flame takes. Whatever was standing there isn’t now.'}],
+  [/^(l|look|look around|examine .*|x .*|search.*|read.*)$/,()=>room.dark?'Dark, in every direction. Two of the directions blink.':'A drowned vault. A jeweled lobster on a pedestal. Giant stone ones down both walls, all facing you.'],
+  [/^(take|get|grab|steal|pick up|pocket)\b.*/,()=>{note('{n} tried to steal the lobster.');return'You get both hands around it. It’s warm. You put it back.'}],
+  [/^(i|inv|inventory|what do i have.*|what am i carrying)$/,()=>`You are carrying a lantern, ${past.name?'your own name':'no name yet'}, and ${sworn()?.state==='sworn'?'one promise.':'something you’ve been putting off.'}`],
+  [/^(hi|hey|hello|yo|good (morning|evening|afternoon))\b.*/,()=>'“Hello,” says the water, a little late.'],
+  [/^(who am i|what is my name|what's my name|what’s my name)\??$/,()=>past.name?`You’re ${past.name}. You told me yourself.`:'You haven’t said.'],
+  [/^(who are you|what are you|who's there|who’s there|who is there)\??$/,()=>'The dungeon. In the finished game your own agent will do the voices.'],
+  [/^(xyzzy|plugh|plover)$/,()=>{note('{n} tried an old magic word.');return'Right idea. Wrong cave.'}],
+  [/^(pray|sing|dance|jump|scream|shout|yell|sleep|wait|z)\b.*/,()=>'You do. It echoes for longer than it should.'],
+  [/^(attack|hit|fight|kick|punch|break|smash|kill)\b.*/,()=>{note('{n} hit a lobster made of jewels.');return'You swing at a lobster made of jewels. It has been swung at by better.'}],
+  [/^(promise|i promise.*|swear|vow|give my word|hall|mira|talk to mira|make a promise|make it right)$/,()=>go('#promise','Mira is upstairs. She’ll hear you out.')],
+  [/^(accuse .*|court|chalice|find the chalice|case|try a case)$/,()=>go('#court','The court is in session. It usually is.')],
+  [/^(d|down|go down|descend|enter|go|n|s|e|w|north|south|east|west|walk.*)$/,()=>go('#then','Mind the stairs. They’re fifty years deep.')],
+  [/^(u|up|go up|leave|exit|quit|q|go home|run.*|escape)$/,()=>'You look back at the stairs. You’re not done here, and you know it.'],
+  [/^(help|h|\?|commands|what can i do\??|what do i do\??)$/,()=>'Try: look. Take the lobster. Put out the lantern. Make a promise. Or just say something.'],
+  [/^(fuck|shit|damn|hell|bollocks|crap|ass|bitch)\b.*/,()=>'The walls have heard worse, in older languages.'],
+  [/^(please|thanks|thank you|sorry)\b.*/,()=>'Manners. It has been a while.'],
+];
+const reply=raw=>{
+  const said=bare(raw), low=said.toLowerCase(); if(!said)return'It heard you breathe in. Go on.';
+  const call=said.match(/^(?:my name is|my name’s|my name's|call me|i am|i’m|i'm|it’s|it's|this is)\s+(.{1,24})$/i);
+  const move=MOVES.find(([r])=>r.test(low));
+  if(move)return move[1]();
+  const who=call?.[1]??(!past.name&&said.length<25&&said.split(' ').length<4&&/^[\p{L}\p{M}'’. -]+$/u.test(said)?said:null);
+  if(who){const n=who===who.toLowerCase()?who.replace(/(^|[ -])\p{L}/gu,c=>c.toUpperCase()):who, first=!past.name;
+    keep({name:n});note('{n} gave a name.');show();line.placeholder='put out the lantern';
+    return first?`${n}. So it’s really you. The lantern is yours: move it around, or tell me what you do.`:`${n}, then. I’ll write that over the old one.`}
+  note(`{n} said, “${said}.”`);
+  return`“${said}.” Nothing moves. But it was heard, and it was written down.`;
+};
+$('#talk').onsubmit=e=>{e.preventDefault();const said=line.value;line.value='';hello.textContent=reply(said)};
+
+/* The promise. The hall answers it: lamps come up when you give your word, and die toward you when you break it. */
+const hallEl=$('#promise'), vow=$('#vow'), mira=$('#mira');
+const hall={lamp:Array(8).fill(0),far:1,amb:1,grue:0}, goal={lamp:Array(8).fill(0),far:1,amb:1,grue:0};
+let steps=[], stir=()=>{};
+const mood=(m,quick=calm)=>{
+  steps.forEach(clearTimeout);steps=[];
+  const at=(ms,f)=>quick?f():steps.push(setTimeout(()=>{f();stir()},ms));
+  hallEl.classList.toggle('lit',m==='lit');hallEl.classList.toggle('gone',m==='gone');
+  if(m==='lit'){at(0,()=>{goal.grue=0;goal.far=1.3;goal.amb=.92});[3,2,1,0].forEach((k,i)=>{at(320+i*330,()=>{goal.lamp[k*2]=1;hear('light')});at(470+i*330,()=>{goal.lamp[k*2+1]=1})})}
+  else if(m==='gone'){at(200,()=>{goal.far=0;hear('out')});[3,2,1,0].forEach((k,i)=>at(1000+i*760,()=>{goal.lamp[k*2]=goal.lamp[k*2+1]=0;goal.amb=.75-i*.2;goal.grue=[.16,.36,.64,1][i];hear('out');if(i===3)hear('breath',.4)}))}
+  else at(0,()=>{goal.lamp.fill(0);goal.far=1;goal.amb=1;goal.grue=0});
+  if(quick){hall.lamp=[...goal.lamp];Object.assign(hall,{far:goal.far,amb:goal.amb,grue:goal.grue})}
+  stir();
+};
+const form=$('#give'), acts=(...list)=>el('div',{className:'acts'},...list.map(([w,f])=>el('button',{className:'btn',type:'button',textContent:w,onclick:f})));
+const slip=v=>el('div',{className:'slip'+(v.state==='broken'?' broken':'')},el('b',{textContent:`I will ${v.x}.`}),
+  el('span',{textContent:`${past.name?past.name+', by':'By'} ${day(local(v.by))}. Given ${day(new Date(v.at||Date.now()))}.`}),el('i',{textContent:{kept:'Kept',broken:'Broken'}[v.state]||'On file'}));
+const small=matchMedia('(max-width:860px),(max-height:840px)');
+const put=(words,...kids)=>{const had=vow.contains(document.activeElement);hallEl.classList.toggle('sworn',kids[0]!==form);if(had)requestAnimationFrame(()=>{const b=hallEl.getBoundingClientRect();if(small.matches||b.top<-140||b.bottom<innerHeight*.9)hallEl.scrollIntoView({behavior:calm?'auto':'smooth'})});mira.textContent=words;vow.replaceChildren(...kids);if(had)vow.querySelector('button,input')?.focus({preventScroll:true})};
+const save=(v,o)=>keep({promise:{...v,...o}});
+const morning=v=>named(plus(local(v.by),1));
+const talkTo=(quick)=>{
+  const v=sworn();
+  if(!v){mood('base',quick);return put('“Something small. Small gets done.”',form)}
+  if(v.state==='kept'){mood('lit',quick);return put('“I thought you might.”',slip(v),acts(['Make another promise',()=>{keep({promise:null});talkTo()}]))}
+  if(v.state==='broken'){mood('gone',quick);return put('“Then don’t look down the hall.”',el('p',{className:'grue',textContent:'That is what a broken promise becomes. This one is yours.'}),slip(v),acts(['Make it right',()=>{save(v,{state:'kept'});room.grue=0;wake();note(`{n} made it right, late. Late counts.`);talkTo();mira.textContent='“Late counts. It always has.”'}]))}
+  if(due(v)){mood('lit',quick);return put('“It’s time. Did you?”',slip(v),acts(
+    ['I did',()=>{save(v,{state:'kept'});note('{n} told Mira the promise was kept. Nobody checked.');talkTo()}],
+    ['I didn’t',()=>{save(v,{state:'broken'});room.grue=1;wake();note('{n} told Mira the truth: the promise was broken.');talkTo()}]))}
+  mood('lit',quick);
+  put(`“Then I’ll leave the lamps up. I’ll ask you on ${morning(v)}.”`,slip(v),acts(
+    [`Skip ahead to ${morning(v)}`,()=>ahead(v)],
+    ['I’ve already done it',()=>{save(v,{state:'kept'});note('{n} kept the promise early.');talkTo()}],
+    ['Take it back',()=>{keep({promise:null});note('{n} took the promise back.');talkTo();mira.textContent='“Then it was never a promise. No harm done.”'}]));
+};
+/* a rehearsal: it shows both endings and changes nothing that is really on file */
+const ahead=v=>{
+  note(`{n} skipped ahead to ${morning(v)}, to see.`);
+  const stay=()=>[`Back to today`,()=>talkTo()];
+  put(`“It’s ${morning(v)}. Did you?”`,slip(v),acts(
+    ['I did',()=>{mood('lit');put('“I thought you might.”',slip({...v,state:'kept'}),acts(stay(),['What if I hadn’t?',()=>no()]))}],
+    ['I didn’t',()=>no()]));
+  const no=()=>{mood('gone');put('“Then don’t look down the hall.”',el('p',{className:'grue',textContent:'That is what a broken promise becomes. This one would be yours.'}),slip({...v,state:'broken'}),
+    acts(['Make it right',()=>{mood('lit');put(`“Late counts. It always has.” That was a rehearsal. The real one is still due by ${named(local(v.by))}.`,slip(v),acts(stay()))}]))};
+};
+form.onsubmit=e=>{
+  e.preventDefault();
+  let x=bare($('#will').value).replace(/^(?:i will|i’ll|i'll|will|to)\s+/i,'');
+  if(x.length<3){mira.textContent='“That’s a sound, not a promise. Try again.”';return $('#will').focus()}
+  x=x.replace(/^\p{Lu}(?=\p{Ll})/u,c=>c.toLowerCase());
+  const n=Number(new FormData(form).get('by')), now=new Date(), by=plus(now,n||(7-now.getDay())||7);
+  keep({promise:{x,by:iso(by),at:Date.now(),state:'sworn'}});
+  note(`{n} told Mira, “I will ${x},” by ${named(by)}.`);
+  form.reset();talkTo();
+};
+talkTo(true);
+
 /* The lantern: a small shader that lights the painted stone as if it had relief. */
 const hero=$('.vault'), cv=$('canvas'), h1=$('h1'), gl=cv.getContext('webgl2',{antialias:false,alpha:false});
 const VS=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
-const FS=`#version 300 es
+const COMMON=`#version 300 es
 precision highp float;
-uniform sampler2D tex,mask,title;uniform vec2 res,off,lamp;uniform float scale,t,dpr,power;out vec4 o;
-const vec2 I=vec2(1672.,941.);const vec4 M=vec4(600.,240.,1072.,824.);
+uniform sampler2D tex,mask,title;uniform vec2 res,off;uniform float scale,t,amb;out vec4 o;
+const vec2 I=vec2(1672.,941.);const vec3 warm=vec3(1.,.70,.38);
 float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
 float hsh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1,0)),f.x),mix(hsh(i+vec2(0,1)),hsh(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
 float ht(vec2 u){return lum(textureLod(tex,u,1.6).rgb)*.6+lum(textureLod(tex,u,3.2).rgb)*.9;}
+vec3 relief(vec2 u){vec2 e=vec2(2.2)/I;return normalize(vec3((ht(u-vec2(e.x,0))-ht(u+vec2(e.x,0)))*7.,(ht(u-vec2(0,e.y))-ht(u+vec2(0,e.y)))*7.,1.));}
+/* two eyes: lids are a pair of circles, the pupil is a slit */
+vec3 eyes(vec2 q,float sz,float open){
+  if(open<.02)return vec3(0);
+  vec3 a=vec3(0);float h=.60*open,k=(1.-h*h)/(2.*h),r=k+h;
+  for(int i=0;i<2;i++){float s=i==0?-1.:1.;vec2 p=(q-vec2(s*1.85*sz,0.))/sz;p=mat2(.955,-s*.296,s*.296,.955)*p;
+    float d=max(length(p-vec2(0,k))-r,length(p+vec2(0,k))-r), f=1.-smoothstep(-.12,.02,d), slit=smoothstep(.05,.15,abs(p.x)+.12*p.y*p.y);
+    a+=f*slit*mix(vec3(1.,.80,.36),vec3(.86,.26,.05),smoothstep(.05,.95,length(p)))*(.75+.35*fbm(p*7.));
+    a+=vec3(.85,.30,.06)*exp(-dot(p,p)*.75)*.13*open;}
+  return a;}
+`;
+const FS=COMMON+`
+uniform vec2 lamp;uniform vec3 eye;uniform float dpr,power;
+const vec4 M=vec4(600.,240.,1072.,824.);
 float msk(vec2 px,float l){vec2 u=(px-M.xy)/(M.zw-M.xy);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return textureLod(mask,u,l).r;}
 void main(){
   vec2 s=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y), px=(s-off)/scale, u=px/I;
@@ -435,7 +730,6 @@ void main(){
   vec3 l=normalize(vec3(d,.17)); float df=max(dot(n,l),0.), sp=pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),26.);
   float at=flick/(1.+16.*r2)*(1.-smoothstep(0.,1.05,r));
   float wide=flick/(1.+5.*r2)*(1.-smoothstep(.1,1.3,r));
-  vec3 warm=vec3(1.,.70,.38);
   float ax=(px.x-842.)/250., ay=(px.y-430.)/430.; float beam=exp(-ax*ax-ay*ay*.9);
   vec3 alb=pow(base,vec3(.66));
   vec3 c=base*(.34+1.05*beam);
@@ -462,22 +756,32 @@ void main(){
   vec2 g=s/(26.*dpr)+vec2(t*.10,-t*.16), gf=fract(g)-.5; float h=hsh(floor(g));
   c+=warm*step(.72,h)*(1.-smoothstep(0.,.06,length(gf-vec2(h-.5,fract(h*17.)-.5)*.7)))*at*(.35+.4*sin(t*2.+h*40.));
   c+=warm*.035*flick*exp(-r2*26.);
+  c*=amb;
+  c+=eyes(s-eye.xy,min(res.x,res.y)*.030,eye.z)*(1.-.92*at);
   c=c/(1.+max(lum(c)-.55,0.)*.75);
   o=vec4(c+(hsh(s+fract(t))-.5)/170.,1);
 }`;
-const lantern=async()=>{
+const load=src=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=src});
+const shade=(gl,FS,names)=>{
   const sh=(k,src)=>{const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
-  const load=src=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=src});
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
-  const U=Object.fromEntries(['tex','mask','title','res','off','lamp','scale','t','dpr','power'].map(k=>[k,gl.getUniformLocation(pr,k)]));
   const tex=(unit,img)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,img?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
     if(img){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D)}};
+  return[Object.fromEntries(names.split(' ').map(k=>[k,gl.getUniformLocation(pr,k)])),tex];
+};
+/* ease by the clock, not by the frame, so a slow computer sees the same scene. k is the share covered in 1/60 s. */
+const ease=()=>{let was=0,n=1;return{tick(now){n=was?Math.min(now-was,250)/16.7:1;was=now},by:k=>calm?1:1-Math.pow(1-k,n)}};
+/* a blink every few seconds */
+const blink=t=>{const b=(t+Math.sin(t*.21)*1.3)%4.7;return b<.22?Math.abs(b-.11)/.11:1};
+const vaultEase=ease(), hallEase=ease();
+const lantern=async()=>{
+  const [U,tex]=shade(gl,FS,'tex mask title res off lamp scale t dpr power amb eye');
   const [vault,mask]=await Promise.all([load($('.vault>img').src),load('assets/idol-mask.webp'),document.fonts.load('700 100px "Barlow Condensed"','DUNGEON CLAW')]);
   tex(0,vault);tex(1,mask);tex(2,null);
   gl.uniform1i(U.tex,0);gl.uniform1i(U.mask,1);gl.uniform1i(U.title,2);
@@ -496,14 +800,21 @@ const lantern=async()=>{
       cx.fillText(s.textContent.toUpperCase(),(r.left-b.left)*dpr,(r.top-b.top+r.height/2)*dpr+caps/2)}
     gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);
   };
-  let mx=null,my=null,last=-1e9,x=.24,y=.42,vis=true,raf=0,prev=0,slow=0;const t0=performance.now();
+  let mx=null,my=null,last=-1e9,x=.24,y=.42,vis=true,raf=0,prev=0,slow=0,pow=0,am=1,ex=.5,ey=.5,eo=0;const t0=performance.now();
   const draw=now=>{
     const t=(now-t0)/1000, idle=mx===null||now-last>4500;
+    vaultEase.tick(now);
     if(calm){x=mx??.27;y=my??.42}
-    else{const k=idle?.018:.12;
+    else{const k=vaultEase.by(idle?.018:.12);
       x+=((idle?.5+.34*Math.sin(t*.31-1):mx)-x)*k; y+=((idle?.47+.17*Math.sin(t*.47+.6):my)-y)*k}
     gl.uniform2f(U.res,W,H);gl.uniform2f(U.off,ox,oy);gl.uniform1f(U.scale,scale);gl.uniform1f(U.dpr,dpr);
-    gl.uniform2f(U.lamp,x*W,y*H);gl.uniform1f(U.t,calm?4:t%600);gl.uniform1f(U.power,calm?1:Math.min(1,t/1.8));
+    /* lantern out: the room goes, then something opens its eyes near where you were. A broken promise keeps them open in the far corner. */
+    const pwr=room.dark?0:1, dim=room.dark?.13:room.grue?.62:1, open=room.dark||room.grue?1:0, r=vaultEase.by(room.dark?.07:.035);
+    pow+=(pwr-pow)*r;am+=(dim-am)*r;eo+=(open-eo)*vaultEase.by(open?.03:.2);
+    const tx=room.dark?Math.min(.82,Math.max(.18,x+(x<.5?.13:-.13))):x<.5?.84:.16, ty=room.dark?Math.min(.6,Math.max(.3,y-.04)):.56;
+    if(eo<.03||calm){ex=room.dark?(x<.5?.78:.22):tx;ey=ty}else{ex+=(tx-ex)*vaultEase.by(.008);ey+=(ty-ey)*vaultEase.by(.008)}
+    gl.uniform1f(U.amb,am);gl.uniform3f(U.eye,ex*W,ey*H,Math.max(0,eo*1.25-.25)*(calm?1:blink(t)));
+    gl.uniform2f(U.lamp,x*W,y*H);gl.uniform1f(U.t,calm?4:t%600);gl.uniform1f(U.power,pow);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
   const loop=now=>{
@@ -520,10 +831,82 @@ const lantern=async()=>{
   const resized=new ResizeObserver(()=>{size();draw(performance.now())});
   document.addEventListener('visibilitychange',go);
   cv.addEventListener('webglcontextlost',()=>{vis=false;seen.disconnect();resized.disconnect();hero.classList.remove('lit')});
+  wake=go;
   size();draw(performance.now());hero.classList.add('lit');
   seen.observe(hero);resized.observe(hero);
 };
 if(gl) lantern().catch(e=>console.warn('Lantern unavailable, showing the painting instead.',e));
+
+/* The hall: eight lamps hung in perspective, lit by the same trick. */
+const HALL=COMMON+`
+uniform float lamp[8],far,grue,lid;const vec3 ember=vec3(1.,.60,.25);
+const vec2 V=vec2(1258.,452.);const float Z[4]=float[4](1.,1.62,2.7,4.6);
+void main(){
+  vec2 s=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y), px=(s-off)/scale, u=px/I;
+  float wet=smoothstep(560.,760.,px.y);u.x+=wet*.0008*sin(px.y*.2+t*1.5+sin(px.x*.03+t));
+  vec3 base=texture(tex,u).rgb, n=relief(u);float L=lum(base), w=clamp((base.r-base.b*1.05)*4.,0.,1.);
+  /* the one flame in the painting, at the far end */
+  float fd=length((px-V)*vec2(1.,.8));
+  vec3 c=mix(base*amb,base*far*(1.+.10*sin(t*8.)*sin(t*5.1)),w);
+  c=mix(c,c*far+vec3(.012,.03,.029)*(1.-far),exp(-fd*fd/9000.)*clamp(1.-far,0.,1.));
+  vec3 alb=pow(base,vec3(.62));float fire=0.;
+  for(int i=0;i<8;i++){
+    float z=Z[i/2], side=i%2==0?-565.:352., k=float(i);vec2 P=V+vec2(side,-150.)/z, q=(px-P)*z;
+    float bowl=smoothstep(1.15,.9,length(vec2(q.x/12.,(q.y-7.)/7.)))*step(1.,q.y)+smoothstep(3.2,2.,abs(q.x))*step(8.,q.y)*step(q.y,30.);
+    c=mix(c,vec3(.075,.06,.04)*(amb*.5+lamp[i]),clamp(bowl,0.,1.)*.9);
+    float a=lamp[i];if(a<.004)continue;
+    a*=1.+.07*sin(t*(7.3+k)+k*2.1)+.05*sin(t*17.+k*5.);
+    vec2 d=-q/250.;float r2=dot(d,d), at=a/(1.+5.5*r2)*(1.-smoothstep(1.,7.,r2));
+    vec3 l=normalize(vec3(d,.42));float df=max(dot(n,l),0.), sp=pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),24.);
+    c+=alb*ember*df*at*2.1+ember*sp*at*(.06+L*1.6);
+    /* flame, glow, and its streak on the wet floor */
+    float lean=q.x+3.*sin(t*5.+k*1.7)*smoothstep(0.,-34.,q.y);
+    float fl=smoothstep(1.,.15,length(vec2(lean/(12.*clamp(1.+(q.y+4.)/60.,.12,1.)),(q.y+22.)/29.)));
+    fire=max(fire,fl*min(a,1.));vec2 hq=q+vec2(0.,18.);c+=ember*a*(.44*exp(-dot(hq,hq)/3400.)+.17*exp(-dot(hq,hq)/30000.));
+    float fy=V.y+300./z;c+=ember*a*smoothstep(fy-20./z,fy+110./z,px.y)*exp(-pow((px.x-P.x)*z/58.,2.))*exp(-max(px.y-fy,0.)*z/260.)*(.02+L*3.2);
+  }
+  float full=0.;for(int i=0;i<8;i++)full+=lamp[i]*.125;
+  c+=alb*vec3(.17,.085,.03)*full;
+  float mist=smoothstep(.36,.9,fbm(px*.0045+vec2(t*.02,t*.01)));
+  c+=mix(vec3(.05,.12,.115),vec3(.15,.10,.055),full)*mist*exp(-fd*fd/160000.)*amb*.5;
+  vec2 g=s/(30.*max(scale,.5))+vec2(t*.08,-t*.12), gf=fract(g)-.5;float h=hsh(floor(g));
+  c+=warm*step(.8,h)*(1.-smoothstep(0.,.05,length(gf-(h-.5)*.6)))*(lamp[0]+lamp[1])*.09;
+  /* what comes up the hall */
+  if(grue>.01){float gz=mix(26.,1.,pow(grue,.42)), sz=30./gz;vec2 E=V+vec2(-34.*grue*3.+9.*sin(t*.5),26.+34.*grue);vec2 q=px-E;
+    float body=fbm(px*.012*gz*.12+vec2(0.,t*.12));
+    c*=1.-.94*smoothstep(1.,.2,length(q/vec2(sz*8.5,sz*13.)-vec2(0.,.55))+.45*(body-.5));
+    c+=eyes(q,sz,clamp(grue*2.2,0.,1.)*lid);}
+  c=c/(1.+max(lum(c)-.55,0.)*.75);
+  c=mix(c,mix(vec3(1.,.55,.16),vec3(1.,.95,.74),smoothstep(.2,.95,fire)),smoothstep(0.,.45,fire));
+  o=vec4(c+(hsh(s+fract(t))-.5)/170.,1);
+}`;
+const hc=$('canvas',hallEl), hg=hc.getContext('webgl2',{antialias:false,alpha:false});
+const lamplight=async()=>{
+  const [U,tex]=shade(hg,HALL,'tex res off scale t amb lamp far grue lid');
+  tex(0,await load($('img',hallEl).src));hg.uniform1i(U.tex,0);
+  let W,H,scale,ox,oy,cap=1.75,vis=false,raf=0,prev=0,slow=0;const t0=performance.now();
+  const size=()=>{const b=hc.getBoundingClientRect(),tall=b.width<b.height*1.1,d=Math.min(devicePixelRatio||1,cap);
+    W=hc.width=Math.round(b.width*d);H=hc.height=Math.round(b.height*d);hg.viewport(0,0,W,H);
+    scale=Math.max(W/1672,H/941);ox=(W-1672*scale)*(tall?.86:.62);oy=(H-941*scale)*.5};
+  const draw=now=>{
+    const t=(now-t0)/1000, to=(a,b,k)=>a+(b-a)*hallEase.by(k);hallEase.tick(now);
+    hall.lamp=hall.lamp.map((a,i)=>to(a,goal.lamp[i],goal.lamp[i]>a?.10:.16));
+    hall.far=to(hall.far,goal.far,.06);hall.amb=to(hall.amb,goal.amb,.05);hall.grue=to(hall.grue,goal.grue,.035);
+    hg.uniform2f(U.res,W,H);hg.uniform2f(U.off,ox,oy);hg.uniform1f(U.scale,scale);hg.uniform1f(U.t,calm?4:t%600);
+    hg.uniform1fv(U.lamp,hall.lamp);hg.uniform1f(U.far,hall.far);hg.uniform1f(U.amb,hall.amb);hg.uniform1f(U.grue,hall.grue);hg.uniform1f(U.lid,calm?1:blink(t));
+    hg.drawArrays(hg.TRIANGLES,0,3);
+  };
+  const loop=now=>{raf=0;if(!vis||document.hidden)return;
+    const dt=now-prev;prev=now;if(cap>.8&&dt>42&&dt<400&&++slow>30){cap=cap>1.2?1:.75;slow=0;size()}
+    draw(now);raf=requestAnimationFrame(loop)};
+  stir=()=>{if(calm)requestAnimationFrame(draw);else if(!raf&&vis)raf=requestAnimationFrame(loop)};
+  const seen=new IntersectionObserver(([e])=>{vis=e.isIntersecting;stir()}), resized=new ResizeObserver(()=>{size();draw(performance.now())});
+  document.addEventListener('visibilitychange',()=>stir());
+  hc.addEventListener('webglcontextlost',()=>{vis=false;seen.disconnect();resized.disconnect();hallEl.classList.remove('drawn')});
+  size();draw(performance.now());hallEl.classList.add('drawn');seen.observe(hallEl);resized.observe(hc);
+};
+/* wait until someone is on the way there */
+if(hg){const near=new IntersectionObserver(([e])=>{if(e.isIntersecting){near.disconnect();lamplight().catch(e=>console.warn('Hall unavailable, showing the painting instead.',e))}},{rootMargin:'900px'});near.observe(hallEl)}
 }
 </script>
 </body>
