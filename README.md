@@ -24,4 +24,6 @@ The page stores visits and the visitor's first accusation in their own browser (
 - November 2025: the [Microsoft announcement](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/); first npm release of `warelay`, OpenClaw's first name, 25 November 2025.
 - 30 January 2026: OpenClaw's own [lore page](https://docs.openclaw.ai/start/lore).
 
+Dungeon Claw is planned as an open source game that runs on the player's own computer with the player's own AI agent. Do not describe a hosted or shared world, name supported agents, or say the code is already open.
+
 The mainframe game was known as Zork as well as Dungeon, so do not write that it was "called Dungeon before it was called Zork". 12 December 2027 is an anniversary, not a launch date.
