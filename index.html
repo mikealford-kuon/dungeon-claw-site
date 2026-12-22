@@ -177,7 +177,7 @@ h1{position:absolute;z-index:1;inset:min(17.2svh,170px) 0 auto;text-align:center
 .slip.broken b{text-decoration:line-through;text-decoration-color:var(--seal)}
 .sworn .vow>p:not(.tag){display:none}
 @media (max-height:840px){.hall{min-height:100svh;padding-block:130px 48px}.sworn .vow .tag,.sworn .vow h2{display:none}.vow h2{font-size:clamp(40px,4.4vw,56px)}.vow .mira{margin:18px 0}}
-.vow .grue{margin-bottom:20px;font:600 clamp(26px,2.6vw,38px)/1.12 var(--head);color:var(--flame);max-width:17em;text-wrap:balance}
+.vow .guest{margin-bottom:20px;font:600 clamp(26px,2.6vw,38px)/1.12 var(--head);color:var(--flame);max-width:17em;text-wrap:balance}
 
 /* ---------- 3. The descent ---------- */
 .down{position:relative}
@@ -505,7 +505,7 @@ const due=v=>iso(new Date())>v.by;
 { /* what you find when you come back */
   const v=sworn(), tag=$('#tagline'), hi=$('#hello'), back=$('#back'), to=(s,h)=>{back.firstChild.data=s+' ';back.href=h};
   const again=past.name?`${past.name}. `:'';
-  if(v?.state==='broken'){tag.textContent='Something is in here with you. It’s yours.';hi.textContent=`${again}You said you would ${v.x}.`;to('Make it right','#promise')}
+  if(v?.state==='broken'){tag.textContent='Something is in here with you.';hi.textContent=`${again}You said you would ${v.x}.`;to('Make it right','#promise')}
   else if(v?.state==='sworn'&&due(v)){tag.textContent='Mira has a question for you.';hi.textContent=`${again}You said you would ${v.x}. It’s time.`;to('Go and answer her','#promise')}
   else if(past.visits){
     tag.innerHTML='You came back.<br>The Empire remembers.';
@@ -589,7 +589,7 @@ words.onclick=e=>{
 };
 
 /* The vault listens. A first answer is a name; after that it is a very small adventure game. */
-const room={dark:false,grue:sworn()?.state==='broken'?1:0}, hello=$('#hello'), line=$('#line');
+const room={dark:false,guest:sworn()?.state==='broken'?1:0}, hello=$('#hello'), line=$('#line');
 const douse=on=>{room.dark=on;$('.vault').classList.toggle('dark',on);hear(on?'out':'light');if(on)hear('breath',1.2);wake()};
 let wake=()=>{};
 const go=(id,say)=>{setTimeout(()=>$(id).scrollIntoView({behavior:calm?'auto':'smooth'}),calm?0:900);return say};
@@ -599,7 +599,7 @@ const MOVES=[
     note('{n} put out the lantern, on purpose.');douse(true);line.placeholder='light the lantern';return'It’s very dark. Something has been waiting for exactly that. You could light the lantern.'}],
   [/^(light|relight|turn on|switch on|raise)( up)?( the| my)? ?(lantern|lamp|light|it)?( on| again)?$|^(lantern|lamp|lights?) on$/,()=>{
     if(!room.dark)return'It’s lit. Hold it somewhere useful.';
-    note('{n} lit the lantern again, quickly.');douse(false);line.placeholder='look around';return room.grue?'The flame takes. The eyes back off, but they don’t leave.':'The flame takes. Whatever was standing there isn’t now.'}],
+    note('{n} lit the lantern again, quickly.');douse(false);line.placeholder='look around';return room.guest?'The flame takes. The eyes back off, but they don’t leave.':'The flame takes. Whatever was standing there isn’t now.'}],
   [/^(l|look|look around|examine .*|x .*|search.*|read.*)$/,()=>room.dark?'Dark, in every direction. Two of the directions blink.':'A drowned vault. A jeweled lobster on a pedestal. Giant stone ones down both walls, all facing you.'],
   [/^(take|get|grab|steal|pick up|pocket)\b.*/,()=>{note('{n} tried to steal the lobster.');return'You get both hands around it. It’s warm. You put it back.'}],
   [/^(i|inv|inventory|what do i have.*|what am i carrying)$/,()=>`You are carrying a lantern, ${past.name?'your own name':'no name yet'}, and ${sworn()?.state==='sworn'?'one promise.':'something you’ve been putting off.'}`],
@@ -633,16 +633,16 @@ $('#talk').onsubmit=e=>{e.preventDefault();const said=line.value;line.value='';h
 
 /* The promise. The hall answers it: lamps come up when you give your word, and die toward you when you break it. */
 const hallEl=$('#promise'), vow=$('#vow'), mira=$('#mira');
-const hall={lamp:Array(8).fill(0),far:1,amb:1,grue:0}, goal={lamp:Array(8).fill(0),far:1,amb:1,grue:0};
+const hall={lamp:Array(8).fill(0),far:1,amb:1,guest:0}, goal={lamp:Array(8).fill(0),far:1,amb:1,guest:0};
 let steps=[], stir=()=>{};
 const mood=(m,quick=calm)=>{
   steps.forEach(clearTimeout);steps=[];
   const at=(ms,f)=>quick?f():steps.push(setTimeout(()=>{f();stir()},ms));
   hallEl.classList.toggle('lit',m==='lit');hallEl.classList.toggle('gone',m==='gone');
-  if(m==='lit'){at(0,()=>{goal.grue=0;goal.far=1.3;goal.amb=.92});[3,2,1,0].forEach((k,i)=>{at(320+i*330,()=>{goal.lamp[k*2]=1;hear('light')});at(470+i*330,()=>{goal.lamp[k*2+1]=1})})}
-  else if(m==='gone'){at(200,()=>{goal.far=0;hear('out')});[3,2,1,0].forEach((k,i)=>at(1000+i*760,()=>{goal.lamp[k*2]=goal.lamp[k*2+1]=0;goal.amb=.75-i*.2;goal.grue=[.16,.36,.64,1][i];hear('out');if(i===3)hear('breath',.4)}))}
-  else at(0,()=>{goal.lamp.fill(0);goal.far=1;goal.amb=1;goal.grue=0});
-  if(quick){hall.lamp=[...goal.lamp];Object.assign(hall,{far:goal.far,amb:goal.amb,grue:goal.grue})}
+  if(m==='lit'){at(0,()=>{goal.guest=0;goal.far=1.3;goal.amb=.92});[3,2,1,0].forEach((k,i)=>{at(320+i*330,()=>{goal.lamp[k*2]=1;hear('light')});at(470+i*330,()=>{goal.lamp[k*2+1]=1})})}
+  else if(m==='gone'){at(200,()=>{goal.far=0;hear('out')});[3,2,1,0].forEach((k,i)=>at(1000+i*760,()=>{goal.lamp[k*2]=goal.lamp[k*2+1]=0;goal.amb=.75-i*.2;goal.guest=[.16,.36,.64,1][i];hear('out');if(i===3)hear('breath',.4)}))}
+  else at(0,()=>{goal.lamp.fill(0);goal.far=1;goal.amb=1;goal.guest=0});
+  if(quick){hall.lamp=[...goal.lamp];Object.assign(hall,{far:goal.far,amb:goal.amb,guest:goal.guest})}
   stir();
 };
 const form=$('#give'), acts=(...list)=>el('div',{className:'acts'},...list.map(([w,f])=>el('button',{className:'btn',type:'button',textContent:w,onclick:f})));
@@ -656,10 +656,10 @@ const talkTo=(quick)=>{
   const v=sworn();
   if(!v){mood('base',quick);return put('“Something small. Small gets done.”',form)}
   if(v.state==='kept'){mood('lit',quick);return put('“I thought you might.”',slip(v),acts(['Make another promise',()=>{keep({promise:null});talkTo()}]))}
-  if(v.state==='broken'){mood('gone',quick);return put('“Then don’t look down the hall.”',el('p',{className:'grue',textContent:'That is what a broken promise becomes. This one is yours.'}),slip(v),acts(['Make it right',()=>{save(v,{state:'kept'});room.grue=0;wake();note(`{n} made it right, late. Late counts.`);talkTo();mira.textContent='“Late counts. It always has.”'}]))}
+  if(v.state==='broken'){mood('gone',quick);return put('“Then don’t look down the hall.”',el('p',{className:'guest',textContent:'Something heard you say that.'}),slip(v),acts(['Make it right',()=>{save(v,{state:'kept'});room.guest=0;wake();note(`{n} made it right, late. Late counts.`);talkTo();mira.textContent='“Late counts. It always has.”'}]))}
   if(due(v)){mood('lit',quick);return put('“It’s time. Did you?”',slip(v),acts(
     ['I did',()=>{save(v,{state:'kept'});note('{n} told Mira the promise was kept. Nobody checked.');talkTo()}],
-    ['I didn’t',()=>{save(v,{state:'broken'});room.grue=1;wake();note('{n} told Mira the truth: the promise was broken.');talkTo()}]))}
+    ['I didn’t',()=>{save(v,{state:'broken'});room.guest=1;wake();note('{n} told Mira the truth: the promise was broken.');talkTo()}]))}
   mood('lit',quick);
   put(`“Then I’ll leave the lamps up. I’ll ask you on ${morning(v)}.”`,slip(v),acts(
     [`Skip ahead to ${morning(v)}`,()=>ahead(v)],
@@ -673,7 +673,7 @@ const ahead=v=>{
   put(`“It’s ${morning(v)}. Did you?”`,slip(v),acts(
     ['I did',()=>{mood('lit');put('“I thought you might.”',slip({...v,state:'kept'}),acts(stay(),['What if I hadn’t?',()=>no()]))}],
     ['I didn’t',()=>no()]));
-  const no=()=>{mood('gone');put('“Then don’t look down the hall.”',el('p',{className:'grue',textContent:'That is what a broken promise becomes. This one would be yours.'}),slip({...v,state:'broken'}),
+  const no=()=>{mood('gone');put('“Then don’t look down the hall.”',el('p',{className:'guest',textContent:'Something heard you say that.'}),slip({...v,state:'broken'}),
     acts(['Make it right',()=>{mood('lit');put(`“Late counts. It always has.” That was a rehearsal. The real one is still due by ${named(local(v.by))}.`,slip(v),acts(stay()))}]))};
 };
 form.onsubmit=e=>{
@@ -808,8 +808,8 @@ const lantern=async()=>{
     else{const k=vaultEase.by(idle?.018:.12);
       x+=((idle?.5+.34*Math.sin(t*.31-1):mx)-x)*k; y+=((idle?.47+.17*Math.sin(t*.47+.6):my)-y)*k}
     gl.uniform2f(U.res,W,H);gl.uniform2f(U.off,ox,oy);gl.uniform1f(U.scale,scale);gl.uniform1f(U.dpr,dpr);
-    /* lantern out: the room goes, then something opens its eyes near where you were. A broken promise keeps them open in the far corner. */
-    const pwr=room.dark?0:1, dim=room.dark?.13:room.grue?.62:1, open=room.dark||room.grue?1:0, r=vaultEase.by(room.dark?.07:.035);
+    /* lantern out: the room goes, then something opens its eyes near where you were. */
+    const pwr=room.dark?0:1, dim=room.dark?.13:room.guest?.62:1, open=room.dark||room.guest?1:0, r=vaultEase.by(room.dark?.07:.035);
     pow+=(pwr-pow)*r;am+=(dim-am)*r;eo+=(open-eo)*vaultEase.by(open?.03:.2);
     const tx=room.dark?Math.min(.82,Math.max(.18,x+(x<.5?.13:-.13))):x<.5?.84:.16, ty=room.dark?Math.min(.6,Math.max(.3,y-.04)):.56;
     if(eo<.03||calm){ex=room.dark?(x<.5?.78:.22):tx;ey=ty}else{ex+=(tx-ex)*vaultEase.by(.008);ey+=(ty-ey)*vaultEase.by(.008)}
@@ -839,7 +839,7 @@ if(gl) lantern().catch(e=>console.warn('Lantern unavailable, showing the paintin
 
 /* The hall: eight lamps hung in perspective, lit by the same trick. */
 const HALL=COMMON+`
-uniform float lamp[8],far,grue,lid;const vec3 ember=vec3(1.,.60,.25);
+uniform float lamp[8],far,guest,lid;const vec3 ember=vec3(1.,.60,.25);
 const vec2 V=vec2(1258.,452.);const float Z[4]=float[4](1.,1.62,2.7,4.6);
 void main(){
   vec2 s=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y), px=(s-off)/scale, u=px/I;
@@ -872,17 +872,17 @@ void main(){
   vec2 g=s/(30.*max(scale,.5))+vec2(t*.08,-t*.12), gf=fract(g)-.5;float h=hsh(floor(g));
   c+=warm*step(.8,h)*(1.-smoothstep(0.,.05,length(gf-(h-.5)*.6)))*(lamp[0]+lamp[1])*.09;
   /* what comes up the hall */
-  if(grue>.01){float gz=mix(26.,1.,pow(grue,.42)), sz=30./gz;vec2 E=V+vec2(-34.*grue*3.+9.*sin(t*.5),26.+34.*grue);vec2 q=px-E;
+  if(guest>.01){float gz=mix(26.,1.,pow(guest,.42)), sz=30./gz;vec2 E=V+vec2(-34.*guest*3.+9.*sin(t*.5),26.+34.*guest);vec2 q=px-E;
     float body=fbm(px*.012*gz*.12+vec2(0.,t*.12));
     c*=1.-.94*smoothstep(1.,.2,length(q/vec2(sz*8.5,sz*13.)-vec2(0.,.55))+.45*(body-.5));
-    c+=eyes(q,sz,clamp(grue*2.2,0.,1.)*lid);}
+    c+=eyes(q,sz,clamp(guest*2.2,0.,1.)*lid);}
   c=c/(1.+max(lum(c)-.55,0.)*.75);
   c=mix(c,mix(vec3(1.,.55,.16),vec3(1.,.95,.74),smoothstep(.2,.95,fire)),smoothstep(0.,.45,fire));
   o=vec4(c+(hsh(s+fract(t))-.5)/170.,1);
 }`;
 const hc=$('canvas',hallEl), hg=hc.getContext('webgl2',{antialias:false,alpha:false});
 const lamplight=async()=>{
-  const [U,tex]=shade(hg,HALL,'tex res off scale t amb lamp far grue lid');
+  const [U,tex]=shade(hg,HALL,'tex res off scale t amb lamp far guest lid');
   tex(0,await load($('img',hallEl).src));hg.uniform1i(U.tex,0);
   let W,H,scale,ox,oy,cap=1.75,vis=false,raf=0,prev=0,slow=0;const t0=performance.now();
   const size=()=>{const b=hc.getBoundingClientRect(),tall=b.width<b.height*1.1,d=Math.min(devicePixelRatio||1,cap);
@@ -891,9 +891,9 @@ const lamplight=async()=>{
   const draw=now=>{
     const t=(now-t0)/1000, to=(a,b,k)=>a+(b-a)*hallEase.by(k);hallEase.tick(now);
     hall.lamp=hall.lamp.map((a,i)=>to(a,goal.lamp[i],goal.lamp[i]>a?.10:.16));
-    hall.far=to(hall.far,goal.far,.06);hall.amb=to(hall.amb,goal.amb,.05);hall.grue=to(hall.grue,goal.grue,.035);
+    hall.far=to(hall.far,goal.far,.06);hall.amb=to(hall.amb,goal.amb,.05);hall.guest=to(hall.guest,goal.guest,.035);
     hg.uniform2f(U.res,W,H);hg.uniform2f(U.off,ox,oy);hg.uniform1f(U.scale,scale);hg.uniform1f(U.t,calm?4:t%600);
-    hg.uniform1fv(U.lamp,hall.lamp);hg.uniform1f(U.far,hall.far);hg.uniform1f(U.amb,hall.amb);hg.uniform1f(U.grue,hall.grue);hg.uniform1f(U.lid,calm?1:blink(t));
+    hg.uniform1fv(U.lamp,hall.lamp);hg.uniform1f(U.far,hall.far);hg.uniform1f(U.amb,hall.amb);hg.uniform1f(U.guest,hall.guest);hg.uniform1f(U.lid,calm?1:blink(t));
     hg.drawArrays(hg.TRIANGLES,0,3);
   };
   const loop=now=>{raf=0;if(!vis||document.hidden)return;
